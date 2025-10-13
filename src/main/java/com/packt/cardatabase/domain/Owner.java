@@ -2,6 +2,7 @@ package com.packt.cardatabase.domain;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -11,6 +12,9 @@ public class Owner {
   private Long ownerid;
   private String firstName;
   private String lastName;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "owner")
+  private List<Car> cars = new ArrayList<>();
+
 
   public Owner() {
 
@@ -45,8 +49,6 @@ public class Owner {
     this.lastName = lastName;
   }
 
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "owner")
-  List<Car> cars;
 
   public List<Car> getCars() {
     return cars;
