@@ -11,14 +11,24 @@ public class Car {
     private Long id;
     private String brand, model, color, registrationNumber;
     private int modelYear, price;
-    @Column(name="explanation", nullable=false, length=512)
-    private String description;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner")
+    private Owner owner;
+
+    public Owner getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Owner owner) {
+        this.owner = owner;
+    }
 
     public Car() {
 
     }
 
-    public Car(String brand, int price, int modelYear, String model, String color, String registrationNumber) {
+    public Car(String brand, String model, String color, String registrationNumber, int price, int modelYear,Owner owner) {
         super();
         this.brand = brand;
         this.price = price;
@@ -26,6 +36,7 @@ public class Car {
         this.model = model;
         this.color = color;
         this.registrationNumber = registrationNumber;
+        this.owner = owner;
     }
 
     public String getBrand() {
